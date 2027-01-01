@@ -226,7 +226,7 @@ object PhoneMeta {
         val total = now.offset.totalSeconds / 60
         val sign = if (total < 0) "-" else "+"
         val a = abs(total)
-        val dst = runCatching { zoneOf(country).rules.isDaylightSavingsTime(now) }
+        val dst = runCatching { zoneOf(country).rules.isDaylightSavings(now.toInstant()) }
             .getOrDefault(false)
         return "UTC$sign${(a / 60).toString().padStart(2, '0')}:${(a % 60).toString().padStart(2, '0')}" +
             if (dst) " · horário de verão ativo" else ""

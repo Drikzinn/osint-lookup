@@ -473,8 +473,9 @@ private fun HistoryTab() {
                 TextButton(onClick = { open = null }) { Text("Fechar") }
             },
             dismissButton = {
+                val clipboard = LocalClipboardManager.current
                 TextButton(onClick = {
-                    LocalClipboardManager.current.setText(AnnotatedString(item.toJson()))
+                    clipboard.setText(AnnotatedString(item.toJson()))
                 }) { Text("Copiar") }
             },
             title = { Text("${item.kind} · ${item.query}") },
